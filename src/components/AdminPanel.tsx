@@ -715,11 +715,20 @@ export default function AdminPanel({ onExit }: { onExit: () => void }) {
             )}
             <button
               onClick={save}
-              disabled={saving}
-              className="bg-[#5A5A40] hover:bg-[#454530] disabled:opacity-50 border-2 border-white text-white font-black text-xs uppercase tracking-widest px-6 py-3 flex items-center gap-2 cursor-pointer transition-all"
+              disabled={saving || loadingRemote || remoteSource !== 'github'}
+              title={
+                remoteSource !== 'github'
+                  ? 'Muat konten dari GitHub dulu (klik Reload) sebelum publish'
+                  : ''
+              }
+              className="bg-[#5A5A40] hover:bg-[#454530] disabled:opacity-40 disabled:cursor-not-allowed border-2 border-white text-white font-black text-xs uppercase tracking-widest px-6 py-3 flex items-center gap-2 cursor-pointer transition-all"
             >
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-              {saving ? 'Menyimpan...' : 'Publish Perubahan'}
+              {saving
+                ? 'Menyimpan...'
+                : remoteSource !== 'github'
+                ? 'Reload dulu untuk Publish'
+                : 'Publish Perubahan'}
             </button>
           </div>
         </div>
