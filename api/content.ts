@@ -1,3 +1,5 @@
+import { requireAuth } from './auth';
+
 const OWNER_REPO = process.env.GITHUB_REPO || 'rizky-lubis/my-portofolio';
 const CONTENT_PATH = 'src/content.json';
 const BRANCH = 'main';
@@ -33,6 +35,10 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  if (!requireAuth(req)) {
+    return Response.json({ error: 'Unauthorized — silakan login dulu' }, { status: 401 });
+  }
+
   const token = process.env.GH_TOKEN;
   if (!token) {
     return Response.json({ error: 'GH_TOKEN not configured on server' }, { status: 500 });

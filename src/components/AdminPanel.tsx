@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { ArrowLeft, Save, RefreshCw, Loader2, CheckCircle, XCircle, Plus, Trash2, Database, Languages, Wrench, FolderOpen, Briefcase, Award } from 'lucide-react';
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { ArrowLeft, Save, RefreshCw, Loader2, CheckCircle, XCircle, Plus, Trash2, Database, Languages, Wrench, FolderOpen, Briefcase, Award, Lock, LogOut } from 'lucide-react';
 
 type Bilingual = { en: string; id: string };
 type Level = 'Advanced' | 'Intermediate' | 'Basic';
@@ -207,6 +207,11 @@ function ItemCard({
 }
 
 export default function AdminPanel({ onExit }: { onExit: () => void }) {
+  const [authState, setAuthState] = useState<'loading' | 'guest' | 'authed'>('loading');
+  const [authConfigured, setAuthConfigured] = useState(true);
+  const [password, setPassword] = useState('');
+  const [loginError, setLoginError] = useState<string | null>(null);
+  const [loggingIn, setLoggingIn] = useState(false);
   const [content, setContent] = useState<ContentData>(() => ({
     projects: [],
     experiences: [],
@@ -220,6 +225,19 @@ export default function AdminPanel({ onExit }: { onExit: () => void }) {
   const [remoteSource, setRemoteSource] = useState<'github' | 'local'>('local');
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<{ kind: 'ok' | 'err'; msg: string } | null>(null);
+
+  useEffect(() => {
+    fetch('/api/auth')
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((data) => {
+        setAuthConfigured(data.configured);
+        setAuthState(data.authed ? 'authed' : 'guest');
+      })
+      .catch(() => {
+        setAuthConfigured(false);
+        setAuthState('guest');
+      });
+  }, []);
 
   useEffect(() => {
     fetch('/api/content')
@@ -280,6 +298,104 @@ export default function AdminPanel({ onExit }: { onExit: () => void }) {
 
   const toggle = (key: string) => setCollapsed((m) => ({ ...m, [key]: !m[key] }));
 
+  const login = async (e: FormEvent) => {
+    e.preventDefault();
+    setLoggingIn(true);
+    setLoginError(null);
+    try {
+      const res = await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Login gagal');
+      setPassword('');
+      setAuthState('authed');
+    } catch (err) {
+      setLoginError(err instanceof Error ? err.message : 'Login gagal');
+    } finally {
+      setLoggingIn(false);
+    }
+  };
+
+  const logout = async () => {
+    await fetch('/api/auth', { method: 'DELETE' });
+    setAuthState('guest');
+  };
+
+  if (authState !== 'authed') {
+    return (
+      <div className="bg-[#F2F0EB] text-[#1A1A1A] min-h-screen font-sans flex items-center justify-center px-4 selection:bg-[#5A5A40]/30">
+        <div className="w-full max-w-md">
+          <div className="bg-white border-2 border-[#1A1A1A] shadow-[8px_8px_0px_#1A1A1A] p-8 space-y-6">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 bg-[#1A1A1A] text-[#F2F0EB] flex items-center justify-center font-serif font-black text-xl shadow-[3px_3px_0px_#5A5A40]">
+                MR
+              </div>
+              <div>
+                <h1 className="font-serif font-black text-2xl tracking-tight">Admin Access</h1>
+                <p className="text-[10px] uppercase tracking-widest font-extrabold text-[#5A5A40]">Mhd Rizky Portfolio</p>
+              </div>
+            </div>
+
+            {!authConfigured ? (
+              <div className="border-2 border-[#1A1A1A] bg-[#F2F0EB] p-4 space-y-3">
+                <p className="text-xs font-bold text-[#1A1A1A]">
+                  Password admin belum dikonfigurasi di server. Set env var <code className="bg-white px-1.5 py-0.5 border border-[#1A1A1A]">ADMIN_PASSWORD</code> di Vercel, lalu redeploy.
+                </p>
+                <button
+                  onClick={onExit}
+                  className="w-full bg-[#1A1A1A] text-white font-black text-xs uppercase tracking-widest py-3 border-2 border-[#1A1A1A] cursor-pointer hover:bg-[#333333]"
+                >
+                  Kembali ke Site
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={login} className="space-y-4">
+                {loginError && (
+                  <div className="border-2 border-red-500 bg-red-50 p-3 text-xs font-bold text-red-700 flex items-center gap-2">
+                    <XCircle className="w-4 h-4 shrink-0" />
+                    {loginError}
+                  </div>
+                )}
+                <div>
+                  <label className="block text-[10px] uppercase tracking-widest font-extrabold text-[#5A5A40] mb-1.5">
+                    Password Admin
+                  </label>
+                  <input
+                    type="password"
+                    required
+                    autoFocus
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Masukkan password"
+                    className="w-full bg-white border-2 border-[#1A1A1A] text-sm p-3.5 focus:outline-none focus:border-[#5A5A40] font-sans font-semibold shadow-[2px_2px_0px_#1A1A1A]"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={loggingIn}
+                  className="w-full bg-[#5A5A40] hover:bg-[#454530] disabled:opacity-50 text-white font-black text-xs uppercase tracking-widest py-3.5 border-2 border-[#1A1A1A] shadow-[4px_4px_0px_#1A1A1A] active:translate-y-[1px] active:shadow-[1px_1px_0px_#1A1A1A] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  {loggingIn ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
+                  {loggingIn ? 'Memeriksa...' : 'Masuk'}
+                </button>
+                <button
+                  type="button"
+                  onClick={onExit}
+                  className="w-full bg-white border-2 border-[#1A1A1A] font-black text-xs uppercase tracking-widest py-3 cursor-pointer hover:bg-[#F2F0EB]"
+                >
+                  Kembali ke Site
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-[#F2F0EB] text-[#1A1A1A] min-h-screen font-sans selection:bg-[#5A5A40]/30">
       <div className="max-w-5xl mx-auto px-4 py-10 space-y-8">
@@ -308,6 +424,13 @@ export default function AdminPanel({ onExit }: { onExit: () => void }) {
             >
               <RefreshCw className="w-4 h-4" />
               Reload
+            </button>
+            <button
+              onClick={logout}
+              className="bg-white border-2 border-[#1A1A1A] shadow-[2px_2px_0px_#1A1A1A] text-xs font-bold uppercase tracking-wider px-4 py-2.5 flex items-center gap-2 cursor-pointer hover:bg-[#F2F0EB]"
+            >
+              <LogOut className="w-4 h-4" />
+              Logout
             </button>
             <button
               onClick={onExit}
