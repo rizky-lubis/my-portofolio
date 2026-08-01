@@ -1,4 +1,4 @@
-import { requireAuth } from './auth';
+import { requireAuth } from '../lib/auth';
 
 const OWNER_REPO = process.env.GITHUB_REPO || 'rizky-lubis/my-portofolio';
 const CONTENT_PATH = 'src/content.json';
