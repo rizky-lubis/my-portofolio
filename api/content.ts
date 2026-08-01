@@ -1,4 +1,21 @@
-import { requireAuth } from '../lib/auth';
+import { createHash, timingSafeEqual } from 'node:crypto';
+
+const COOKIE_NAME = 'portfolio_admin';
+const SALT = 'portfolio-admin-session';
+
+function isAuthed(req: Request) {
+  if (!process.env.ADMIN_PASSWORD) return false;
+  const cookieHeader = req.headers.get('cookie') || '';
+  const match = cookieHeader.match(new RegExp(`${COOKIE_NAME}=([^;]+)`));
+  if (!match) return false;
+  const expected = createHash('sha256').update(SALT + ':' + process.env.ADMIN_PASSWORD).digest('hex');
+  const actual = match[1];
+  try {
+    return timingSafeEqual(Buffer.from(expected), Buffer.from(actual));
+  } catch {
+    return false;
+  }
+}
 
 const OWNER_REPO = process.env.GITHUB_REPO || 'rizky-lubis/my-portofolio';
 const CONTENT_PATH = 'src/content.json';
@@ -35,7 +52,7 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
-  if (!requireAuth(req)) {
+  if (!isAuthed(req)) {
     return Response.json({ error: 'Unauthorized — silakan login dulu' }, { status: 401 });
   }
 
