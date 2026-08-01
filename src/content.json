@@ -7,7 +7,15 @@
         "en": "System Analyst & Developer",
         "id": "Analis Sistem & Developer"
       },
-      "tech": ["Python", "Flask", "MySQL", "TailwindCSS", "JavaScript", "Chart.js", "HTML5"],
+      "tech": [
+        "Python",
+        "Flask",
+        "MySQL",
+        "TailwindCSS",
+        "JavaScript",
+        "Chart.js",
+        "HTML5"
+      ],
       "problem": {
         "en": "High stunting rates require an early detection system to easily monitor child growth and assist health workers in analyzing physical data quickly.",
         "id": "Tingginya angka stunting memerlukan sistem deteksi dini untuk memantau tumbuh kembang anak dengan mudah dan membantu kader posyandu menganalisis data fisik dengan cepat."
@@ -48,7 +56,14 @@
         "en": "System Analyst & AI Developer",
         "id": "Analis Sistem & AI Developer"
       },
-      "tech": ["Python", "Machine Learning", "SVM", "Data Preprocessing", "Pandas/NumPy", "Scikit-Learn"],
+      "tech": [
+        "Python",
+        "Machine Learning",
+        "SVM",
+        "Data Preprocessing",
+        "Pandas/NumPy",
+        "Scikit-Learn"
+      ],
       "problem": {
         "en": "Businesses face customer retention issues, requiring early, accurate indicators of user churn based on subscription usage patterns and complaints.",
         "id": "Bisnis menghadapi tantangan retensi pelanggan, membutuhkan indikator dini yang akurat tentang risiko churn pengguna berdasarkan pola penggunaan dan keluhan."
@@ -87,7 +102,14 @@
         "en": "Full Stack Developer",
         "id": "Full Stack Developer"
       },
-      "tech": ["Laravel", "MySQL", "MVC Architecture", "Bootstrap", "JavaScript", "Git"],
+      "tech": [
+        "Laravel",
+        "MySQL",
+        "MVC Architecture",
+        "Bootstrap",
+        "JavaScript",
+        "Git"
+      ],
       "problem": {
         "en": "Social organizations struggled with fragmented recruitment networks, making it difficult to match passionate volunteers with community events.",
         "id": "Organisasi sosial kesulitan dengan jaringan perekrutan yang terfragmentasi, menyulitkan pencocokan relawan yang berdedikasi dengan acara komunitas."
@@ -196,72 +218,192 @@
   "skills": [
     {
       "id": "frontend",
-      "name": { "en": "Frontend Dev", "id": "Pengembangan Frontend" },
+      "name": {
+        "en": "Frontend Dev",
+        "id": "Pengembangan Frontend"
+      },
       "skills": [
-        { "name": "HTML5 / CSS3", "level": "Intermediate" },
-        { "name": "JavaScript (ES6+)", "level": "Basic" },
-        { "name": "TailwindCSS", "level": "Intermediate" },
-        { "name": "Bootstrap", "level": "Intermediate" },
-        { "name": "TypeScript", "level": "Basic" },
-        { "name": "React.js", "level": "Basic" }
+        {
+          "name": "HTML5 / CSS3",
+          "level": "Intermediate"
+        },
+        {
+          "name": "JavaScript (ES6+)",
+          "level": "Basic"
+        },
+        {
+          "name": "TailwindCSS",
+          "level": "Intermediate"
+        },
+        {
+          "name": "Bootstrap",
+          "level": "Intermediate"
+        },
+        {
+          "name": "TypeScript",
+          "level": "Basic"
+        },
+        {
+          "name": "React.js",
+          "level": "Basic"
+        }
       ]
     },
     {
       "id": "backend",
-      "name": { "en": "Backend Dev & DB", "id": "Pengembangan Backend & DB" },
+      "name": {
+        "en": "Backend Dev & DB",
+        "id": "Pengembangan Backend & DB"
+      },
       "skills": [
-        { "name": "PHP", "level": "Intermediate" },
-        { "name": "Laravel Framework", "level": "Intermediate" },
-        { "name": "Python / Flask", "level": "Intermediate" },
-        { "name": "MySQL", "level": "Intermediate" },
-        { "name": "Object-Oriented (OOP)", "level": "Basic" },
-        { "name": "MVC Architecture", "level": "Intermediate" }
+        {
+          "name": "PHP",
+          "level": "Intermediate"
+        },
+        {
+          "name": "Laravel Framework",
+          "level": "Intermediate"
+        },
+        {
+          "name": "Python / Flask",
+          "level": "Intermediate"
+        },
+        {
+          "name": "MySQL",
+          "level": "Intermediate"
+        },
+        {
+          "name": "Object-Oriented (OOP)",
+          "level": "Basic"
+        },
+        {
+          "name": "MVC Architecture",
+          "level": "Intermediate"
+        }
       ]
     },
     {
       "id": "ai-data",
-      "name": { "en": "AI, ML & Data Science", "id": "AI, ML & Ilmu Data" },
+      "name": {
+        "en": "AI, ML & Data Science",
+        "id": "AI, ML & Ilmu Data"
+      },
       "skills": [
-        { "name": "Python (Pandas, NumPy)", "level": "Basic" },
-        { "name": "Support Vector Machine (SVM)", "level": "Basic" },
-        { "name": "Scikit-Learn", "level": "Basic" },
-        { "name": "Data Preprocessing", "level": "Intermediate" },
-        { "name": "AI-Assisted Development", "level": "Intermediate" },
-        { "name": "Data Visualization", "level": "Basic" }
+        {
+          "name": "Python (Pandas, NumPy)",
+          "level": "Basic"
+        },
+        {
+          "name": "Support Vector Machine (SVM)",
+          "level": "Basic"
+        },
+        {
+          "name": "Scikit-Learn",
+          "level": "Basic"
+        },
+        {
+          "name": "Data Preprocessing",
+          "level": "Intermediate"
+        },
+        {
+          "name": "AI-Assisted Development",
+          "level": "Intermediate"
+        },
+        {
+          "name": "Data Visualization",
+          "level": "Basic"
+        }
       ]
     },
     {
       "id": "analysis",
-      "name": { "en": "System Analysis & Docs", "id": "Analisis Sistem & Dok" },
+      "name": {
+        "en": "System Analysis & Docs",
+        "id": "Analisis Sistem & Dok"
+      },
       "skills": [
-        { "name": "Requirement Analysis", "level": "Intermediate" },
-        { "name": "UML Modelling", "level": "Intermediate" },
-        { "name": "ERD (Database Design)", "level": "Intermediate" },
-        { "name": "SRS & PRD Writing", "level": "Intermediate" },
-        { "name": "System Flows & SDLC", "level": "Basic" },
-        { "name": "Figma Prototyping", "level": "Basic" }
+        {
+          "name": "Requirement Analysis",
+          "level": "Intermediate"
+        },
+        {
+          "name": "UML Modelling",
+          "level": "Intermediate"
+        },
+        {
+          "name": "ERD (Database Design)",
+          "level": "Intermediate"
+        },
+        {
+          "name": "SRS & PRD Writing",
+          "level": "Intermediate"
+        },
+        {
+          "name": "System Flows & SDLC",
+          "level": "Basic"
+        },
+        {
+          "name": "Figma Prototyping",
+          "level": "Basic"
+        }
       ]
     },
     {
       "id": "networking",
-      "name": { "en": "Computer Networking", "id": "Jaringan Komputer" },
+      "name": {
+        "en": "Computer Networking",
+        "id": "Jaringan Komputer"
+      },
       "skills": [
-        { "name": "Cisco Packet Tracer", "level": "Intermediate" },
-        { "name": "Routing & Switching", "level": "Basic" },
-        { "name": "VLAN & DHCP Setup", "level": "Basic" },
-        { "name": "Access Control Lists (ACL)", "level": "Basic" },
-        { "name": "MikroTik Configuration", "level": "Intermediate" }
+        {
+          "name": "Cisco Packet Tracer",
+          "level": "Intermediate"
+        },
+        {
+          "name": "Routing & Switching",
+          "level": "Basic"
+        },
+        {
+          "name": "VLAN & DHCP Setup",
+          "level": "Basic"
+        },
+        {
+          "name": "Access Control Lists (ACL)",
+          "level": "Basic"
+        },
+        {
+          "name": "MikroTik Configuration",
+          "level": "Intermediate"
+        }
       ]
     },
     {
       "id": "tools",
-      "name": { "en": "Tools & Workspace", "id": "Alat & Ruang Kerja" },
+      "name": {
+        "en": "Tools & Workspace",
+        "id": "Alat & Ruang Kerja"
+      },
       "skills": [
-        { "name": "Git & GitHub", "level": "Intermediate" },
-        { "name": "VS Code", "level": "Intermediate" },
-        { "name": "Postman API Testing", "level": "Basic" },
-        { "name": "Laragon / XAMPP", "level": "Intermediate" },
-        { "name": "Chart.js", "level": "Basic" }
+        {
+          "name": "Git & GitHub",
+          "level": "Intermediate"
+        },
+        {
+          "name": "VS Code",
+          "level": "Intermediate"
+        },
+        {
+          "name": "Postman API Testing",
+          "level": "Basic"
+        },
+        {
+          "name": "Laragon / XAMPP",
+          "level": "Intermediate"
+        },
+        {
+          "name": "Chart.js",
+          "level": "Basic"
+        }
       ]
     }
   ],
