@@ -34,6 +34,7 @@ import InteractiveStuntingWidget from './components/InteractiveStuntingWidget';
 import InteractiveChurnWidget from './components/InteractiveChurnWidget';
 import InteractiveDatabaseWidget from './components/InteractiveDatabaseWidget';
 import PrintableResume from './components/PrintableResume';
+import AdminPanel from './components/AdminPanel';
 
 export default function App() {
   const [lang, setLang] = useState<'id' | 'en'>('id');
@@ -44,6 +45,17 @@ export default function App() {
   const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
   const [contactSubmitted, setContactSubmitted] = useState<boolean>(false);
   const [currentTime, setCurrentTime] = useState<string>('');
+  const [isAdmin, setIsAdmin] = useState<boolean>(() => window.location.hash === '#admin');
+
+  useEffect(() => {
+    const checkHash = () => setIsAdmin(window.location.hash === '#admin');
+    window.addEventListener('hashchange', checkHash);
+    return () => window.removeEventListener('hashchange', checkHash);
+  }, []);
+
+  if (isAdmin) {
+    return <AdminPanel onExit={() => { window.location.hash = ''; }} />;
+  }
 
   // Auto-typing text simulation for the terminal
   const [terminalStep, setTerminalStep] = useState<number>(0);
