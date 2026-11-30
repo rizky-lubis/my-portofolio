@@ -1,5 +1,5 @@
-import React, { useRef } from 'react';
-import { Download, X, Mail, Phone, MapPin, Globe, Linkedin, Github } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { Download, X, Mail, MapPin, Globe } from 'lucide-react';
 
 interface PrintableResumeProps {
   lang: 'en' | 'id';
@@ -8,65 +8,43 @@ interface PrintableResumeProps {
 }
 
 export default function PrintableResume({ lang, isOpen, onClose }: PrintableResumeProps) {
-  const resumeRef = useRef<HTMLDivElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    if (isOpen && dialog.current && !dialog.current.open) {
+      dialog.current.showModal();
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
-  const handlePrint = () => {
-    window.print();
-  };
-
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#F2F0EB]/85 backdrop-blur-sm flex justify-center items-start p-4 md:p-10" id="resume-preview-modal">
-      {/* CSS overrides specifically for printing */}
-      <style>{`
-        @media print {
-          /* Hide everything in the document */
-          body * {
-            visibility: hidden;
-            background: white !important;
-            color: black !important;
-          }
-          /* Show only the printable resume container */
-          #print-resume-target, #print-resume-target * {
-            visibility: visible;
-          }
-          #print-resume-target {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
-            margin: 0;
-            padding: 0;
-            box-shadow: none !important;
-            border: none !important;
-          }
-          /* Hide close & print buttons during printing */
-          .no-print {
-            display: none !important;
-          }
-        }
-      `}</style>
-
-      <div className="bg-white border-3 border-[#1A1A1A] rounded-none w-full max-w-4xl shadow-[8px_8px_0px_#1A1A1A] flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200 text-[#1A1A1A]">
+    <dialog
+      ref={dialog}
+      className="portfolio-dialog"
+      id="resume-preview-modal"
+      aria-labelledby="resume-title"
+      onClose={onClose}
+    >
+      <div className="bg-white flex flex-col text-[#1B241E]" id="resume-panel">
         {/* Modal Controls */}
-        <div className="p-5 bg-[#1A1A1A] text-white border-b-2 border-[#1A1A1A] flex justify-between items-center no-print">
+        <div className="p-4 sm:p-5 bg-[#263F31] text-white flex flex-wrap gap-3 justify-between items-center no-print">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 bg-emerald-400"></span>
-            <span className="text-xs font-sans font-extrabold uppercase tracking-widest text-[#F2F0EB]">
-              {lang === 'en' ? 'Professional CV Generator' : 'Generator CV Profesional'}
+            <span id="resume-title" className="text-sm font-sans font-extrabold text-white">
+              {lang === 'en' ? 'CV Preview' : 'Pratinjau CV'}
             </span>
           </div>
           <div className="flex items-center gap-3">
             <button
-              onClick={handlePrint}
-              className="flex items-center gap-2 bg-[#5A5A40] hover:bg-[#454530] text-white font-sans font-extrabold text-xs uppercase tracking-widest px-5 py-2.5 border-2 border-white shadow-[2px_2px_0px_white] active:translate-y-[1px] active:shadow-[0px_0px_0px] transition-all cursor-pointer"
+              onClick={() => window.print()}
+              className="flex items-center gap-2 bg-[#5A5A40] hover:bg-[#454530] text-white font-sans font-extrabold text-xs px-3 sm:px-5 py-2.5 border-2 border-white shadow-[2px_2px_0px_white] active:translate-y-[1px] active:shadow-[0px_0px_0px] transition-all cursor-pointer"
             >
               <Download className="w-4 h-4" />
               {lang === 'en' ? 'Print / Export to PDF' : 'Cetak / Simpan ke PDF'}
             </button>
             <button
-              onClick={onClose}
+              onClick={() => dialog.current?.close()}
+              aria-label={lang === 'en' ? 'Close CV' : 'Tutup CV'}
               className="p-2 text-[#F2F0EB] hover:text-white hover:bg-white/10 rounded-none border-2 border-transparent hover:border-white transition-all cursor-pointer"
             >
               <X className="w-5 h-5" />
@@ -75,11 +53,10 @@ export default function PrintableResume({ lang, isOpen, onClose }: PrintableResu
         </div>
 
         {/* Printable Paper Area */}
-        <div className="overflow-y-auto max-h-[80vh] p-6 bg-[#F2F0EB] border-b-2 border-[#1A1A1A]/20 flex justify-center no-print">
+        <div id="resume-paper" className="p-3 sm:p-6 bg-[#F5F6F0]">
           <div 
             id="print-resume-target"
-            ref={resumeRef}
-            className="bg-white text-[#1A1A1A] p-8 md:p-12 w-[210mm] min-h-[297mm] shadow-[4px_4px_0px_#1A1A1A] border-3 border-[#1A1A1A] rounded-none text-left"
+            className="bg-white text-[#1A1A1A] p-4 sm:p-8 md:p-12 max-w-[210mm] mx-auto border border-[#CDD6CC] text-left"
           >
             {/* Header / Name */}
             <div className="border-b-3 border-[#1A1A1A] pb-5">
@@ -90,14 +67,10 @@ export default function PrintableResume({ lang, isOpen, onClose }: PrintableResu
                 {lang === 'en' ? 'Full Stack Developer & System Analyst' : 'Full Stack Developer & Analis Sistem'}
               </p>
               
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-4 text-[10px] text-[#3A3A3A] font-sans font-bold">
+              <div className="flex flex-wrap gap-3 mt-4 text-xs text-[#3A3A3A] font-sans font-bold">
                 <div className="flex items-center gap-1.5">
                   <Mail className="w-4 h-4 text-[#5A5A40] shrink-0" />
                   <span>mhdrizky0904@gmail.com</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <Phone className="w-4 h-4 text-[#5A5A40] shrink-0" />
-                  <span>+62 822-xxxx-xxxx</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <MapPin className="w-4 h-4 text-[#5A5A40] shrink-0" />
@@ -105,7 +78,7 @@ export default function PrintableResume({ lang, isOpen, onClose }: PrintableResu
                 </div>
                 <div className="flex items-center gap-1.5">
                   <Globe className="w-4 h-4 text-[#5A5A40] shrink-0" />
-                  <span>mhd-rizky.vercel.app</span>
+                  <span>mhd-rizky-portfolio.vercel.app</span>
                 </div>
               </div>
             </div>
@@ -370,7 +343,7 @@ export default function PrintableResume({ lang, isOpen, onClose }: PrintableResu
                   <p className="font-medium">
                     {lang === 'en'
                       ? 'I hereby certify that all educational, project protection HKI, and networking licensing scores listed in this resume are valid.'
-                      : 'Saya menyatakan bahwa seluruh riwayat proyek, lisensi, dan paten program HKI dalam resume ini adalah sah.'}
+                      : 'Saya menyatakan bahwa seluruh riwayat proyek, lisensi, dan hak cipta program komputer dalam resume ini adalah sah.'}
                   </p>
                 </div>
               </div>
@@ -385,6 +358,6 @@ export default function PrintableResume({ lang, isOpen, onClose }: PrintableResu
             : 'Sesuaikan setelan pencetak (print) untuk menyimpan sebagai format PDF vertikal (A4).'}
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }
